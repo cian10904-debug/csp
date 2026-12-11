@@ -5,9 +5,8 @@ import multifactorgui as mfa
 import initialize_info as init
 
 root=tk.Tk()
-info=init.init(root)
-mfa.MultiFactorAuth(root).set_authentication(info[0],info[1])
-mfa.MultiFactorAuth(root).set_multiFactorAuthentication(info[2],info[3])
 
+info_list=[]
+info_list=init.init(root)
 
 root.mainloop()
