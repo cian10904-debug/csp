@@ -26,14 +26,19 @@ def init(self):
     self.ent_a=tk.Entry(self.frame_init, bd=3)
     self.ent_a.pack(pady=5)
 
-    self.btn_init = tk.Button(self.frame_init, text="DONE!")
+    self.btn_init = tk.Button(self.frame_init, text="DONE!", command=self.frame_init.destroy)
     self.btn_init.pack(padx=175, pady=20)
 
     # show this authenticate frame
     self.frame_init.tkraise()
-
     s_un = self.ent_username.get()
     s_pw = self.ent_password.get()
     s_sq=self.ent_secret_qstn.get()
-    s_a=self.ent_a.get()
+    s_a=self.ent_a.get()    
+    finish_init(self)
     return s_un, s_pw, s_sq, s_a
+
+def finish_init(self):
+    self.frame_finish=tk.Frame(self)
+    self.title("Finished initialization")
+    self.finish=tk.Label(self.frame_finish, text="Now you can close these windows.")
